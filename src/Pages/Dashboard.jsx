@@ -50,8 +50,6 @@ const App = () => {
         return <PlaceholderPage title="Task" icon={CheckSquare} />;
       case 'calendar':
         return <CalenderPage/>
-      case 'project-collaboration':
-        return <PlaceholderPage title="Project Collaboration" icon={GitBranch} />;
       case 'hmrc':
         return <PlaceholderPage title="HMRC" icon={Building2} />;
       case 'newsfeed':

@@ -45,7 +45,6 @@ const Sidebar = ({ activePage, setActivePage }) => {
     { icon: MessageSquare, label: 'Messages', id: 'messages' },
     { icon: CheckSquare, label: 'Task', id: 'task' },
     { icon: Calendar, label: 'Calendar', id: 'calendar' },
-    { icon: GitBranch, label: 'Project Collaboration', id: 'project-collaboration' },
     { icon: Building2, label: 'HMRC', id: 'hmrc' },
     { icon: Newspaper, label: 'NewsFeed', id: 'newsfeed' },
     { icon: GraduationCap, label: 'Course', id: 'course' },

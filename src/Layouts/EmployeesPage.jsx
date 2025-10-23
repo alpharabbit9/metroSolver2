@@ -1,262 +1,295 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
-    Search,
-    BarChart3,
     User,
-    X, Mail,
+    Download,
+    Search,
+    ChevronDown,
+    X,
+    Mail,
     Phone,
-    Lock
-} from 'lucide-react';
-import EmployeeCard from '../components/Employee/EmployeeCard';
+    Lock,
+} from "lucide-react";
+import { Tree, TreeNode } from "react-organizational-chart";
+import PersonCard from "../components/Employee/PersonCard";
 
-
-
-// Navigation Button Component
-const NavButton = ({ icon: Icon, label, active }) => (
-    <motion.button
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-        className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${active
-            ? 'text-indigo-600 bg-indigo-50'
-            : 'text-gray-600 hover:bg-gray-50'
-            }`}
-    >
-        <Icon className="w-5 h-5" />
-        <span className="text-sm font-medium hidden lg:inline">{label}</span>
-    </motion.button>
-);
-
-const EmployeePage = () => {
-    const [searchQuery, setSearchQuery] = useState('');
-    const [isCollapsed, setIsCollapsed] = useState(false);
+export default function EmployeePage() {
     const [isOpen, setIsOpen] = useState(false);
 
-    const employees = [
-        { id: 1, name: 'Tahsan Khan', role: 'Founder - CEO', department: 'Boston HQ', initials: 'TK', avatarBg: 'bg-orange-400', status: 'verified', statusBg: 'bg-indigo-600', isTop: true },
-        { id: 2, name: 'Henry Kane', role: 'Engineering', department: 'Boston HQ', initials: 'HK', avatarBg: 'bg-emerald-500', status: 'add', statusBg: 'bg-gray-400' },
-        { id: 3, name: 'Henry Brooks', role: 'Commercial', department: 'Boston HQ', initials: 'HB', avatarBg: 'bg-purple-400', status: 'verified', statusBg: 'bg-indigo-600' },
-        { id: 4, name: 'David Warner', role: 'Finance', department: 'Boston HQ', initials: 'DW', avatarBg: 'bg-gray-700', status: 'add', statusBg: 'bg-gray-400' },
-        { id: 5, name: 'Azam Khan', role: 'Marketing', department: 'Boston HQ', initials: 'AK', avatarBg: 'bg-cyan-400', status: 'add', statusBg: 'bg-gray-400' },
-        { id: 6, name: 'Tim David', role: 'HR Management', department: 'Boston HQ', initials: 'TD', avatarBg: 'bg-orange-400', status: 'verified', statusBg: 'bg-indigo-600' },
-        { id: 7, name: 'Joe Root', role: 'Account Executive', department: 'Boston HQ', initials: 'JR', avatarBg: 'bg-amber-400', status: 'add', statusBg: 'bg-gray-400' },
-        { id: 8, name: 'Hamsa James', role: 'Account Executive', department: 'Boston HQ', initials: 'HJ', avatarBg: 'bg-pink-400', status: 'add', statusBg: 'bg-gray-400' },
-        { id: 9, name: 'Jaman Khan', role: 'Engineering', department: 'Boston HQ', initials: 'JK', avatarBg: 'bg-red-500', status: 'add', statusBg: 'bg-gray-400' }
-    ];
-
-    const filteredEmployees = employees.filter(emp =>
-        emp.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        emp.role.toLowerCase().includes(searchQuery.toLowerCase())
-    );
-
-    const topEmployee = filteredEmployees.find(e => e.isTop);
-
     return (
-        <div className="min-h-screen w-full bg-gray-50">
+        <div className="p-3 sm:p-6 w-full bg-gray-50 min-h-screen">
             {/* Header */}
-            <motion.header
-                initial={{ y: -20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                className="bg-white border-b border-gray-200 sticky top-0 z-50"
-            >
-                <div className="px-4 py-4 flex items-center justify-between">
-                    <h1 className="text-xl font-bold text-gray-900">People Directory</h1>
-                    <div className="relative">
-                        {/* Button to open modal */}
-                        <button
-                            onClick={() => setIsOpen(true)}
-                            className="bg-[#391D50] text-white px-4 py-2 rounded-lg text-sm flex items-center gap-2 hover:bg-[#4e2770] transition-colors"
-                        >
-                            <User className="w-4 h-4" />
-                            <span className="hidden sm:inline">Create New Account</span>
-                        </button>
+            {/* Header Section */}
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                <h1 className="text-xl sm:text-2xl font-semibold text-gray-800 text-center md:text-left w-full md:w-auto">
+                    People Directory
+                </h1>
 
-                        {/* Modal Overlay + Content */}
-                        <AnimatePresence>
-                            {isOpen && (
-                                <>
-                                    {/* Overlay */}
-                                    <motion.div
-                                        className="fixed inset-0 bg-black/50 z-40"
-                                        initial={{ opacity: 0 }}
-                                        animate={{ opacity: 1 }}
-                                        exit={{ opacity: 0 }}
-                                        onClick={() => setIsOpen(false)}
-                                    />
+                {/* Action Buttons */}
+                <div className="flex flex-col sm:flex-row flex-wrap gap-3 w-full md:w-auto">
+                    <button className="flex items-center justify-center gap-2 border border-gray-200 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition text-sm w-full sm:w-auto">
+                        <Download className="w-4 h-4" />
+                        <span>Export</span>
+                    </button>
 
-                                    {/* Modal */}
-                                    <motion.div
-                                        className="fixed inset-0 flex items-center justify-center z-50 px-4"
-                                        initial={{ opacity: 0, scale: 0.95 }}
-                                        animate={{ opacity: 1, scale: 1 }}
-                                        exit={{ opacity: 0, scale: 0.95 }}
-                                        transition={{ duration: 0.2 }}
-                                    >
-                                        <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 relative">
-                                            {/* Close Button */}
-                                            <button
-                                                onClick={() => setIsOpen(false)}
-                                                className="absolute top-4 right-4 text-gray-500 hover:text-gray-700"
-                                            >
-                                                <X className="w-5 h-5" />
-                                            </button>
-
-                                            {/* Title */}
-                                            <h2 className="text-xl font-semibold mb-6 text-gray-800">
-                                                Creating Employee New Account
-                                            </h2>
-
-                                            {/* Form */}
-                                            <form className="space-y-4">
-                                                {/* First & Last Name */}
-                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                                    <div className="relative">
-                                                        <User className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
-                                                        <input
-                                                            type="text"
-                                                            placeholder="First Name"
-                                                            className="border border-gray-300 rounded-lg pl-9 pr-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none"
-                                                        />
-                                                    </div>
-
-                                                    <div className="relative">
-                                                        <User className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
-                                                        <input
-                                                            type="text"
-                                                            placeholder="Last Name"
-                                                            className="border border-gray-300 rounded-lg pl-9 pr-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none"
-                                                        />
-                                                    </div>
-                                                </div>
-
-                                                {/* Email & Phone */}
-                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                                    <div className="relative">
-                                                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
-                                                        <input
-                                                            type="email"
-                                                            placeholder="Email Address"
-                                                            className="border border-gray-300 rounded-lg pl-9 pr-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none"
-                                                        />
-                                                    </div>
-
-                                                    <div className="relative">
-                                                        <Phone className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
-                                                        <input
-                                                            type="tel"
-                                                            placeholder="Phone Number"
-                                                            className="border border-gray-300 rounded-lg pl-9 pr-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none"
-                                                        />
-                                                    </div>
-                                                </div>
-
-                                                {/* Password */}
-                                                <div className="relative">
-                                                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
-                                                    <input
-                                                        type="password"
-                                                        placeholder="Password"
-                                                        className="border border-gray-300 rounded-lg pl-9 pr-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none"
-                                                    />
-                                                </div>
-
-                                                {/* Confirm Password */}
-                                                <div className="relative">
-                                                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
-                                                    <input
-                                                        type="password"
-                                                        placeholder="Confirm Password"
-                                                        className="border border-gray-300 rounded-lg pl-9 pr-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none"
-                                                    />
-                                                </div>
-
-                                                {/* Buttons */}
-                                                <div className="flex justify-end gap-3 pt-4">
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => setIsOpen(false)}
-                                                        className="px-4 py-2 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100"
-                                                    >
-                                                        Cancel
-                                                    </button>
-                                                    <button
-                                                        type="submit"
-                                                        className="px-6 py-2 rounded-lg bg-[#391D50] text-white hover:bg-[#4e2770]"
-                                                    >
-                                                        Save
-                                                    </button>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </motion.div>
-                                </>
-                            )}
-                        </AnimatePresence>
-                    </div>
-                </div>
-            </motion.header>
-
-            {/* Search Section */}
-            <div className="px-4 py-6">
-                <div className="flex flex-col sm:flex-row gap-4 mb-6">
-                    <div className="flex-1 relative">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                        <input
-                            type="text"
-                            placeholder="Search employee by name..."
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                        />
-                    </div>
-                    <button className="btn btn-outline gap-2">
-                        <BarChart3 className="w-4 h-4" />
-                        Edit ORG Chart
+                    <button
+                        onClick={() => setIsOpen(true)}
+                        className="bg-[#391D50] text-white px-4 py-2 rounded-lg text-sm flex items-center justify-center gap-2 hover:bg-[#4e2770] transition-colors w-full sm:w-auto"
+                    >
+                        <User className="w-4 h-4" />
+                        <span>Create New Account</span>
                     </button>
                 </div>
+            </div>
 
-                {/* Chart Section */}
-                <div className="bg-white rounded-lg border-2 border-dashed border-gray-300 p-6">
-                    {/* CEO */}
-                    {topEmployee && (
-                        <div className="flex flex-col items-center mb-8">
-                            <EmployeeCard employee={topEmployee} delay={0.3} />
-                            <motion.div
-                                initial={{ scaleY: 0 }}
-                                animate={{ scaleY: 1 }}
-                                transition={{ delay: 0.5, duration: 0.3 }}
-                                className="w-0.5 h-8 bg-gray-300 origin-top"
-                            />
-                        </div>
-                    )}
-
-                    {/* Team Members */}
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.6 }}
-                        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+            {/* Tabs */}
+            {/* Tabs Section */}
+            <div className="
+  flex items-center 
+  gap-4 
+  border-b border-gray-200 
+  pb-2 mb-6 
+  text-sm text-gray-600 
+  overflow-x-auto 
+  scrollbar-hide 
+  whitespace-nowrap
+  px-2 sm:px-0
+  -mx-2 sm:mx-0
+">
+                {[
+                    "ORG Chart",
+                    "Profile",
+                    "Attendance",
+                    "Time Tracking",
+                    "Leave Management",
+                    "Requests",
+                    "Payment",
+                    "Document",
+                    "Skills",
+                    "Wellness",
+                ].map((tab, i) => (
+                    <button
+                        key={i}
+                        className={`relative flex-shrink-0 pb-2 px-2 sm:px-3 transition-colors ${tab === "ORG Chart"
+                                ? "text-[#391D50] border-b-2 border-[#391D50] font-medium"
+                                : "hover:text-[#391D50] text-gray-500"
+                            }`}
                     >
-                        {filteredEmployees
-                            .filter(emp => !emp.isTop)
-                            .map((employee, index) => (
-                                <EmployeeCard
-                                    key={employee.id}
-                                    employee={employee}
-                                    delay={0.7 + index * 0.05}
-                                />
-                            ))}
-                    </motion.div>
+                        {tab}
+                    </button>
+                ))}
+            </div>
 
-                    {filteredEmployees.length === 0 && (
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-12">
-                            <p className="text-gray-500">No employees found matching your search.</p>
-                        </motion.div>
-                    )}
+
+            {/* Search + Edit */}
+            <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 mb-8 w-full">
+                {/* Search Bar */}
+                <div className="flex items-center border border-gray-200 bg-white rounded-lg px-3 py-2 w-full sm:w-2/3 md:w-1/2">
+                    <Search className="w-4 h-4 text-gray-500 mr-2" />
+                    <input
+                        type="text"
+                        placeholder="Search for employee..."
+                        className="w-full text-sm text-gray-700 outline-none placeholder-gray-400"
+                    />
+                </div>
+
+                {/* Edit Button */}
+                <button className="flex items-center justify-center gap-2 text-sm border border-gray-200 px-4 py-2 rounded-lg hover:bg-gray-100 w-full sm:w-auto">
+                    Edit ORG Chart <ChevronDown className="w-4 h-4" />
+                </button>
+            </div>
+
+
+            {/* ORG Chart */}
+            <div className="relative w-full overflow-auto pb-10 flex justify-center">
+                <div
+                    className="
+      transform 
+      scale-[0.75] sm:scale-[0.85] md:scale-[0.95] lg:scale-100
+      origin-top
+      min-w-[500px] sm:min-w-[700px] md:min-w-[900px] lg:min-w-[1100px]
+      transition-transform duration-300
+    "
+                >
+                    <Tree
+                        lineWidth={"2px"}
+                        lineColor={"#e5e7eb"}
+                        lineBorderRadius={"12px"}
+                        label={
+                            <PersonCard
+                                name="Tahsan Khan"
+                                title="Founder - CEO"
+                                office="Boston HQ"
+                                img="https://randomuser.me/api/portraits/men/45.jpg"
+                            />
+                        }
+                    >
+                        <TreeNode
+                            label={
+                                <PersonCard
+                                    name="Herry Kane"
+                                    title="Engineering"
+                                    office="London Office"
+                                    img="https://randomuser.me/api/portraits/men/32.jpg"
+                                />
+                            }
+                        />
+                        <TreeNode
+                            label={
+                                <PersonCard
+                                    name="Herry Brooks"
+                                    title="Commercial"
+                                    office="London Office"
+                                    img="https://randomuser.me/api/portraits/men/24.jpg"
+                                />
+                            }
+                        >
+                            <TreeNode
+                                label={
+                                    <PersonCard
+                                        name="Azam Khan"
+                                        title="Marketing"
+                                        office="Boston HQ"
+                                        img="https://randomuser.me/api/portraits/men/41.jpg"
+                                    />
+                                }
+                            />
+                            <TreeNode
+                                label={
+                                    <PersonCard
+                                        name="Tim David"
+                                        title="HR Management"
+                                        office="Boston HQ"
+                                        img="https://randomuser.me/api/portraits/men/27.jpg"
+                                    />
+                                }
+                            />
+                        </TreeNode>
+                        <TreeNode
+                            label={
+                                <PersonCard
+                                    name="David Warner"
+                                    title="Finance"
+                                    office="Boston HQ"
+                                    img="https://randomuser.me/api/portraits/men/18.jpg"
+                                />
+                            }
+                        />
+                    </Tree>
                 </div>
             </div>
+
+
+            {/* Modal */}
+            <AnimatePresence>
+                {isOpen && (
+                    <>
+                        {/* Background Overlay */}
+                        <motion.div
+                            className="fixed inset-0 bg-black/50 z-40"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            onClick={() => setIsOpen(false)}
+                        />
+
+                        {/* Centered Modal */}
+                        <motion.div
+                            className="fixed inset-0 flex items-center justify-center z-50 px-3 sm:px-4"
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.95 }}
+                            transition={{ duration: 0.2 }}
+                        >
+                            <div
+                                className="
+            bg-white 
+            rounded-2xl 
+            shadow-2xl 
+            w-full 
+            max-w-md 
+            sm:max-w-lg 
+            md:max-w-xl 
+            lg:max-w-2xl 
+            p-5 sm:p-6 
+            relative 
+            overflow-y-auto 
+            max-h-[90vh] 
+            scrollbar-thin 
+            scrollbar-thumb-gray-300 
+            scrollbar-track-transparent
+          "
+                            >
+                                {/* Close Button */}
+                                <button
+                                    onClick={() => setIsOpen(false)}
+                                    className="absolute top-4 right-4 text-gray-500 hover:text-gray-700"
+                                >
+                                    <X className="w-5 h-5" />
+                                </button>
+
+                                {/* Title */}
+                                <h2 className="text-lg sm:text-xl font-semibold mb-6 text-gray-800 text-center">
+                                    Create Employee Account
+                                </h2>
+
+                                {/* Form */}
+                                <form className="space-y-4">
+                                    {/* Name Fields */}
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <InputField icon={<User />} placeholder="First Name" />
+                                        <InputField icon={<User />} placeholder="Last Name" />
+                                    </div>
+
+                                    {/* Contact Fields */}
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <InputField icon={<Mail />} placeholder="Email" type="email" />
+                                        <InputField icon={<Phone />} placeholder="Phone" type="tel" />
+                                    </div>
+
+                                    {/* Password Fields */}
+                                    <InputField icon={<Lock />} placeholder="Password" type="password" />
+                                    <InputField icon={<Lock />} placeholder="Confirm Password" type="password" />
+
+                                    {/* Buttons */}
+                                    <div className="flex flex-col sm:flex-row justify-end gap-3 pt-4">
+                                        <button
+                                            type="button"
+                                            onClick={() => setIsOpen(false)}
+                                            className="px-4 py-2 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100 w-full sm:w-auto"
+                                        >
+                                            Cancel
+                                        </button>
+                                        <button
+                                            type="submit"
+                                            className="px-6 py-2 rounded-lg bg-[#391D50] text-white hover:bg-[#4e2770] w-full sm:w-auto"
+                                        >
+                                            Save
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </motion.div>
+                    </>
+                )}
+            </AnimatePresence>
+
         </div>
     );
-};
+}
 
-export default EmployeePage;
+/* Reusable Input Component */
+function InputField({ icon, placeholder, type = "text" }) {
+    return (
+        <div className="relative">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                {icon}
+            </span>
+            <input
+                type={type}
+                placeholder={placeholder}
+                className="border border-gray-300 rounded-lg pl-9 pr-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none text-sm"
+            />
+        </div>
+    );
+}
