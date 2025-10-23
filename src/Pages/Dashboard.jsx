@@ -23,6 +23,7 @@ import Header from '../components/Dashboard/Header';
 import DashboardPage from '../Layouts/DashboardPage';
 import PlaceholderPage from '../Layouts/PlaceholderPage';
 import EmployeesPage from '../Layouts/EmployeesPage';
+import CalenderPage from '../Layouts/CalenderPage';
 
 const App = () => {
   const [activePage, setActivePage] = useState('dashboard');
@@ -48,7 +49,7 @@ const App = () => {
       case 'task':
         return <PlaceholderPage title="Task" icon={CheckSquare} />;
       case 'calendar':
-        return <PlaceholderPage title="Calendar" icon={Calendar} />;
+        return <CalenderPage/>
       case 'project-collaboration':
         return <PlaceholderPage title="Project Collaboration" icon={GitBranch} />;
       case 'hmrc':

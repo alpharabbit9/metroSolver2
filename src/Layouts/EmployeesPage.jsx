@@ -1,66 +1,16 @@
 import React, { useState } from 'react';
-import { motion , AnimatePresence} from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
     Search,
     BarChart3,
     User,
-    Calendar,
-    Clock,
-    FileText,
-    MessageSquare,
-    CreditCard,
-    FileStack,
-    Gift,
-    Heart,
-    Plus,
-    Minus,
-    Menu,
-    X
+    X, Mail,
+    Phone,
+    Lock
 } from 'lucide-react';
+import EmployeeCard from '../components/Employee/EmployeeCard';
 
-// Employee Card Component
-const EmployeeCard = ({ employee, delay }) => {
-    if (!employee) return null;
 
-    return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay }}
-            whileHover={{ y: -5, transition: { duration: 0.2 } }}
-            className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow p-6 relative"
-        >
-            <div className="flex flex-col items-center">
-                <div className="relative mb-3">
-                    <div className={`w-16 h-16 rounded-full flex items-center justify-center text-white text-xl font-semibold ${employee.avatarBg}`}>
-                        {employee.initials}
-                    </div>
-                    {employee.status && (
-                        <div className={`absolute bottom-0 right-0 w-6 h-6 rounded-full flex items-center justify-center ${employee.statusBg}`}>
-                            {employee.status === 'verified' ? (
-                                <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                </svg>
-                            ) : (
-                                <Plus className="w-4 h-4 text-white" />
-                            )}
-                        </div>
-                    )}
-                </div>
-
-                <h3 className="text-gray-900 font-semibold text-base mb-1">{employee.name}</h3>
-                <p className="text-gray-600 text-sm mb-1">{employee.role}</p>
-                <p className="text-gray-400 text-xs">{employee.department}</p>
-
-                <button className="absolute top-4 right-4 p-1 hover:bg-gray-100 rounded-full transition-colors">
-                    <svg className="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
-                    </svg>
-                </button>
-            </div>
-        </motion.div>
-    );
-};
 
 // Navigation Button Component
 const NavButton = ({ icon: Icon, label, active }) => (
@@ -68,8 +18,8 @@ const NavButton = ({ icon: Icon, label, active }) => (
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
         className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${active
-                ? 'text-indigo-600 bg-indigo-50'
-                : 'text-gray-600 hover:bg-gray-50'
+            ? 'text-indigo-600 bg-indigo-50'
+            : 'text-gray-600 hover:bg-gray-50'
             }`}
     >
         <Icon className="w-5 h-5" />
@@ -158,42 +108,67 @@ const EmployeePage = () => {
 
                                             {/* Form */}
                                             <form className="space-y-4">
+                                                {/* First & Last Name */}
                                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                                    <div className="relative">
+                                                        <User className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                                                        <input
+                                                            type="text"
+                                                            placeholder="First Name"
+                                                            className="border border-gray-300 rounded-lg pl-9 pr-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none"
+                                                        />
+                                                    </div>
+
+                                                    <div className="relative">
+                                                        <User className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                                                        <input
+                                                            type="text"
+                                                            placeholder="Last Name"
+                                                            className="border border-gray-300 rounded-lg pl-9 pr-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none"
+                                                        />
+                                                    </div>
+                                                </div>
+
+                                                {/* Email & Phone */}
+                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                                    <div className="relative">
+                                                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                                                        <input
+                                                            type="email"
+                                                            placeholder="Email Address"
+                                                            className="border border-gray-300 rounded-lg pl-9 pr-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none"
+                                                        />
+                                                    </div>
+
+                                                    <div className="relative">
+                                                        <Phone className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+                                                        <input
+                                                            type="tel"
+                                                            placeholder="Phone Number"
+                                                            className="border border-gray-300 rounded-lg pl-9 pr-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none"
+                                                        />
+                                                    </div>
+                                                </div>
+
+                                                {/* Password */}
+                                                <div className="relative">
+                                                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
                                                     <input
-                                                        type="text"
-                                                        placeholder="First Name"
-                                                        className="border border-gray-300 rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none"
-                                                    />
-                                                    <input
-                                                        type="text"
-                                                        placeholder="Last Name"
-                                                        className="border border-gray-300 rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none"
+                                                        type="password"
+                                                        placeholder="Password"
+                                                        className="border border-gray-300 rounded-lg pl-9 pr-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none"
                                                     />
                                                 </div>
 
-                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                                {/* Confirm Password */}
+                                                <div className="relative">
+                                                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
                                                     <input
-                                                        type="email"
-                                                        placeholder="Email Address"
-                                                        className="border border-gray-300 rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none"
-                                                    />
-                                                    <input
-                                                        type="tel"
-                                                        placeholder="Phone Number"
-                                                        className="border border-gray-300 rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none"
+                                                        type="password"
+                                                        placeholder="Confirm Password"
+                                                        className="border border-gray-300 rounded-lg pl-9 pr-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none"
                                                     />
                                                 </div>
-
-                                                <input
-                                                    type="password"
-                                                    placeholder="Password"
-                                                    className="border border-gray-300 rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none"
-                                                />
-                                                <input
-                                                    type="password"
-                                                    placeholder="Confirm Password"
-                                                    className="border border-gray-300 rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-purple-600 outline-none"
-                                                />
 
                                                 {/* Buttons */}
                                                 <div className="flex justify-end gap-3 pt-4">

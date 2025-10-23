@@ -1,0 +1,22 @@
+.fc .fc-timegrid-slot {
+  height: 60px !important;
+}
+.fc .fc-event {
+  border: none !important;
+  border-left: 4px solid var(--fc-event-border-color, #999) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.fc .fc-daygrid-day-frame {
+  padding: 6px !important;
+}
+.fc .fc-timegrid-axis-cushion {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+.fc .fc-timegrid-slot-label {
+  color: #6b7280;
+}
+.fc .fc-scrollgrid {
+  border: none !important;
+}
